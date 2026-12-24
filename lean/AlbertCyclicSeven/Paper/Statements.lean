@@ -1,6 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
+public import AlbertCyclicSeven.Defs.StatementsDefs
 public import AlbertCyclicSeven.Defs.MilnorK2
 public import AlbertCyclicSeven.Defs.Mobius
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
@@ -14,6 +15,8 @@ public import AlbertCyclicSeven.Proofs.SmallDegree
 public import AlbertCyclicSeven.Proofs.Assembly
 public import AlbertCyclicSeven.Proofs.Lemma51
 public import AlbertCyclicSeven.Proofs.PaperLemmas
+public import AlbertCyclicSeven.Proofs.TheoremA
+public import AlbertCyclicSeven.Proofs.Section6Consistency
 
 /-!
 # Statements
@@ -153,5 +156,29 @@ theorem theorem_A_K2_step {F L : Type*} [Field F] [Field L] [Algebra F L] (p : �
       {x : MilnorK2Mod L 7 | ∃ (z : Lˣ) (a : Fˣ),
         x = symbolMod 7 z (Units.map (algebraMap F L : F →* L) a)} = ⊤ :=
   theorem_A_K2_step_proof p hp ζ hζ hL
+
+/-- **Theorem A.** Let `F` be any field of positive characteristic. Then `Br(F)[7]` is generated
+by the classes of cyclic algebras of degree seven: a central simple `F`-algebra `A` satisfies
+`A^{⊗7} ~ F` in `Br(F)` if and only if `A` is Brauer equivalent to a finite tensor product of
+cyclic algebras of degree seven over `F`.
+
+Takes as explicit named hypotheses the two published textbook theorems from Gille–Szamuely
+(Cambridge Univ. Press, 2006, `[GS]`):
+* `hchar7` (`[GS, §9.1 & Theorem 9.1.4]`): cyclic generation in characteristic `7`, and
+* `hms` (`[GS, Theorem 8.6.5]`): surjectivity of the Merkurjev–Suslin norm-residue map on
+  `L = F(ζ₇)` in characteristic `≠ 7`.
+All Galois cohomology descent (Kummer theory, `Br(F)[7] ≃ H²(G_F, μ₇)`, `cor ∘ res = [L : F]`,
+projection formula, and the cyclic-algebra and symbol-algebra cup-product identifications
+`[GS, Prop. 4.7.1, 4.7.3]`) and the Milnor `K₂` descent (`theorem_A_K2_step`) are proved in Lean
+from the three standard axioms alone. -/
+theorem theorem_A {F : Type} [Field F] (p : ℕ) [Fact p.Prime] [CharP F p]
+    (hchar7 : ∀ [CharP F 7], CharSevenCyclicGeneration F)
+    (hms : ∀ (L : Type) [Field L] [Algebra F L] (ζ : L) (hζ : IsPrimitiveRoot ζ 7),
+      IntermediateField.adjoin F ({ζ} : Set L) = ⊤ → MerkurjevSuslinSeven L ζ hζ)
+    (A : CSA.{0, 0} F) :
+    IsBrauerEquivAlg (algTensorPow A.toAlgCat 7) (AlgCat.of F F) ↔
+      ∃ cs : List (CyclicAlgebraData F),
+        IsBrauerEquivAlg A.toAlgCat (algTensorList (cs.map CyclicAlgebraData.toAlgCat)) :=
+  theorem_A_proof p (fun [CharP F 7] => hchar7) hms A
 
 end AlbertCyclicSeven

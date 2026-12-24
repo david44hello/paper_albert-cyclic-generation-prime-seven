@@ -3,6 +3,8 @@ module
 
 import AlbertCyclicSeven
 
+#check @AlbertCyclicSeven.theorem_A
+#print axioms AlbertCyclicSeven.theorem_A
 #check @AlbertCyclicSeven.theorem_B
 #print axioms AlbertCyclicSeven.theorem_B
 #check @AlbertCyclicSeven.theorem_A_K2_step
@@ -17,3 +19,7 @@ import AlbertCyclicSeven
 #print axioms AlbertCyclicSeven.lemma_4_1
 #check @AlbertCyclicSeven.lemma_5_1
 #print axioms AlbertCyclicSeven.lemma_5_1
+#check @AlbertCyclicSeven.charSevenCyclicGeneration_zmod7
+#print axioms AlbertCyclicSeven.charSevenCyclicGeneration_zmod7
+#check @AlbertCyclicSeven.merkurjevSuslinSeven_zmod2
+#print axioms AlbertCyclicSeven.merkurjevSuslinSeven_zmod2
