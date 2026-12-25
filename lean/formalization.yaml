@@ -88,8 +88,8 @@ status:
 automation:
   methods:
   - method: agent
-    models: []
-    tool_setup: "Written with the help of AI."
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
 fidelity:
   divergences: >-
     Theorem A is stated in universe 0 (F : Type, A : CSA.{0, 0} F) as an equivalence between 7-torsion
